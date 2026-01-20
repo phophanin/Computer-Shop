@@ -1,0 +1,190 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product List</title>
+    <link rel="stylesheet" href="/static/home.css">
+    <link rel="stylesheet" href="/static/header.css">
+    <link rel="stylesheet" href="/static/footer.css">
+ 
+</head>
+<body>
+<header>
+    <div class="logo">Computer Shop</div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index')}}">Home</a></li>
+        <li><a href="{{ url_for('buy_product') }}">buyProduct</a></li>
+        <li><a href="{{ url_for('about')}}">About</a></li>
+        
+      </ul>
+    </nav>
+ <div class="search-cart">
+
+    <a style="text-decoration: none;" href="{{ url_for('invoicesUser') }}"><span>🛒</span></a>
+      <a class="btn-sing-in" style="text-decoration: none;" type="button" href="{{ url_for('login') }}">Sign In</a>
+  </div>
+
+</header>
+
+<div class="container">
+  <h2>
+    {% if current_category == 'all' %}
+      All Products
+    {% else %}
+      {{ current_category }} Products
+    {% endif %}
+  </h2>
+
+  <div class="category-buttons">
+    {% for cat in categories %}
+      <a href="{{ url_for('index', category=cat, search=search_term, sort=current_sort) }}"
+         class="{{ 'active' if current_category == cat else '' }}">
+         {% if cat == 'Laptop' %}💻
+         {% elif cat == 'Monitor' %}🖥️
+         {% elif cat == 'Keyboard' %}⌨️
+         {% else %}🏪{% endif %}
+         {{ cat }}
+         <span>({{ category_counts.get(cat, 0) if cat != 'all' else total_count }})</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="search-sort">
+    <form method="get" action="{{ url_for('index') }}">
+      <input type="hidden" name="category" value="{{ current_category }}">
+      <input type="text" name="search" placeholder="Search products..." value="{{ search_term }}">
+      <select name="sort">
+        <option value="id" {% if current_sort == 'id' %}selected{% endif %}>Sort by ID</option>
+        <option value="name" {% if current_sort == 'name' %}selected{% endif %}>Sort by Name</option>
+        <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Sort by Price</option>
+        <option value="quantity" {% if current_sort == 'quantity' %}selected{% endif %}>Sort by Quantity</option>
+        <option value="category" {% if current_sort == 'category' %}selected{% endif %}>Sort by Category</option>
+        <option value="Warranty" {% if current_sort == 'Warranty' %}selected{% endif %}>Sort by Warranty</option>
+      </select>
+      <button type="submit">Search / Sort</button>
+    </form>
+  </div>
+
+  <div class="products-grid">
+    {% if products %}
+      {% for p in products %}
+        <div class="product-card">
+          <div class="stock-status 
+            {% if p['quantity'] == 0 %}out-of-stock
+            {% elif p['quantity'] <= 5 %}low-stock
+            {% else %}in-stock
+            {% endif %}">
+            {% if p['quantity'] == 0 %}Out of Stock
+            {% elif p['quantity'] <= 5 %}Low Stock
+            {% else %}In Stock
+            {% endif %}
+          </div>
+          <div class="product-image">
+            {% if p['image'] %}
+              <img src="{{ url_for('static', filename='uploads/' + p['image']) }}" alt="{{ p['name'] }}">
+            {% else %}
+              <span>No Image Available</span>
+            {% endif %}
+          </div>
+          <h3>{{ p['name'] }}</h3>
+          <p>Price: ${{ "%.2f"|format(p['price']) }}</p>
+          <p>
+            Category:
+            {% if p['category'] == 'Laptop' %}💻
+            {% elif p['category'] == 'Monitor' %}🖥️
+            {% elif p['category'] == 'Keyboard' %}⌨️
+            {% else %}🏪{% endif %}
+            {{ p['category'] }}
+          </p>
+          <p>Warranty: {{ p['Warranty'] }}</p>
+          <a href="{{ url_for('buy_product') }}" class="buy-btn {% if p['quantity'] == 0 %}disabled{% endif %}">
+            {% if p['quantity'] == 0 %}Unavailable{% else %}Buy Now{% endif %}
+          </a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No products found.</p>
+    {% endif %}
+  </div>
+</div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section company-info">
+                    <div class="logo">Coputer Shop</div>
+                    <p>Innovative solutions for modern businesses. Building the future, one product at a time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                    
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section newsletter-section">
+                    <h4>Newsletter</h4>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input 
+                            type="email" 
+                            class="newsletter-input" 
+                            placeholder="Your email"
+                            required
+                            id="emailInput"
+                        >
+                        <button type="submit" class="newsletter-btn" id="subscribeBtn">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="success-message" id="successMessage">
+                        Subscribed!
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 ProductName. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+</footer>
+
+</body>
+</html>

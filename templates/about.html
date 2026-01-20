@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - TechHub Computer Store</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/about.css" />
+    <link rel="stylesheet" href="/static/header.css" />
+    <link rel="stylesheet" href="/static/footer.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">Computer Shop</div>
+      <nav>
+        <ul>
+          <li><a href="{{ url_for('index')}}">Home</a></li>
+          <li><a href="{{ url_for('buy_product') }}">Buyproduct</a></li>
+          <li><a href="{{ url_for('about')}}">About</a></li>
+        </ul>
+      </nav>
+      <div class="search-cart">
+        <a style="text-decoration: none" href="{{ url_for('invoicesUser') }}"
+          ><span>🛒</span></a
+        >
+        <a
+          class="btn-sing-in"
+          style="text-decoration: none"
+          type="button"
+          href="{{ url_for('login') }}"
+          >Sign In</a
+        >
+      </div>
+    </header>
+    <div class="container">
+      <div class="background-elements">
+        <svg class="geometric-lines" viewBox="0 0 800 600">
+          <path
+            d="M400,50 Q500,100 600,50 T800,50"
+            stroke="rgba(139, 92, 246, 0.4)"
+            stroke-width="2"
+            fill="none"
+          />
+          <path
+            d="M300,150 Q400,200 500,150 T700,150"
+            stroke="rgba(59, 130, 246, 0.3)"
+            stroke-width="1.5"
+            fill="none"
+          />
+          <path
+            d="M200,250 Q300,300 400,250 T600,250"
+            stroke="rgba(139, 92, 246, 0.2)"
+            stroke-width="1"
+            fill="none"
+          />
+        </svg>
+
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+      </div>
+
+      <div class="main-content">
+        <div class="top-section">
+          <div class="about-section">
+            <div class="about-badge">About Our Store</div>
+
+            <div class="about-content">
+              <p class="greeting">Hi</p>
+              <p class="store-name">My name is Moeun Samet.</p>
+
+              <p class="description"></p>
+              <p class="description">
+                I am a web development designer based at ETTEC with experience
+                through projects and courses in the center.
+              </p>
+              <p class="description">
+                Currently studying at the Royal University of Phnom Penh as a
+                2nd year student.
+              </p>
+              <p class="description">
+                My goal: Challenge myself in a new environment to learn,
+                develop, improve my skills through various projects and
+                contribute more to the company with my abilities.
+              </p>
+            </div>
+
+            <div class="contact-section">
+              <h3 class="contact-title">Contact</h3>
+              <div class="contact-grid">
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <span>@</span>
+                  </div>
+                  <span class="contact-text">sametmoeun99@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <span>📞</span>
+                  </div>
+                  <span class="contact-text">(555) 0883746083</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="store-image-section">
+            <div class="store-image-container">
+              <div class="store-image">
+                <img
+                  class="store-image"
+                  src="/py-xam/static/profile/24.jpg"
+                  alt=""
+                />
+              </div>
+              <div class="image-border"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-section">
+          <div class="cards-container">
+            <!-- Experience -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Experience</h3>
+                <span class="card-period">N/A</span>
+              </div>
+              <div class="card-content">
+                <p class="experience-text">N/A</p>
+              </div>
+            </div>
+
+            <!-- Specialties -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">skill</h3>
+              </div>
+              <div class="card-content">
+                <div class="specialties-grid">
+                  <div class="specialty-item">HTML/CSS/Boostrap</div>
+                  <div class="specialty-item">js/Jqury</div>
+                  <div class="specialty-item">java/vue</div>
+                  <div class="specialty-item">python</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Product Categories</h3>
+              </div>
+              <div class="card-content">
+                <div class="products-grid">
+                  <div class="product-icon red">💻</div>
+                  <div class="product-icon purple">🖥️</div>
+                  <div class="product-icon blue">⌨️</div>
+                  <div class="product-icon orange">🖱️</div>
+                  <div class="product-icon pink">🎧</div>
+                  <div class="product-icon cyan">📱</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Languages</h3>
+              </div>
+              <div class="card-content">
+                <div class="languages-list">
+                  <div class="language-item">English</div>
+                  <div class="language-item bordered">khmer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-content">
+          <div class="footer-section company-info">
+            <div class="logo">Coputer Shop</div>
+            <p>
+              Innovative solutions for modern businesses. Building the future,
+              one product at a time.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">f</a>
+              <a href="#" aria-label="Twitter">t</a>
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="Instagram">ig</a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h4>Product</h4>
+            <ul class="footer-links">
+              <li><a href="#">Features</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">Updates</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Support</h4>
+            <ul class="footer-links">
+              <li><a href="#">Docs</a></li>
+              <li><a href="#">Status</a></li>
+              <li><a href="#">Security</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section newsletter-section">
+            <h4>Newsletter</h4>
+            <form class="newsletter-form" id="newsletterForm">
+              <input
+                type="email"
+                class="newsletter-input"
+                placeholder="Your email"
+                required
+                id="emailInput"
+              />
+              <button type="submit" class="newsletter-btn" id="subscribeBtn">
+                Subscribe
+              </button>
+            </form>
+            <div class="success-message" id="successMessage">Subscribed!</div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 ProductName. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<script>
+  document.addEventListener("mousemove", function (e) {
+    const trail = document.createElement("div");
+    trail.className = "cursor-trail";
+    trail.style.cssText = `
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        left: ${e.clientX - 3}px;
+        top: ${e.clientY - 3}px;
+        opacity: 0.7;
+        animation: fadeOut 1s ease-out forwards;
+    `;
+
+    document.body.appendChild(trail);
+
+    setTimeout(() => {
+      trail.remove();
+    }, 1000);
+  });
+
+  const style = document.createElement("style");
+  style.textContent = `
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+`;
+  document.head.appendChild(style);
+</script>

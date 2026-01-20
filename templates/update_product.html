@@ -1,0 +1,163 @@
+<head>
+    <title>Update Product</title>
+    <link rel="stylesheet" href="/static/header.css">
+    <link rel="stylesheet" href="/static/edit.css">
+    <link rel="stylesheet" href="/static/style_admin/updateProduct.css">
+
+</head>
+<body>
+
+  <header>
+    <div class="logo">Computer Shop</div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('product_list') }}">Products</a></li>
+        <li><a href="{{ url_for('add_product') }}">Add Product</a></li>
+        <li><a href="{{ url_for('employee_list') }}">Employees</a></li>
+        <li><a href="{{ url_for('user_accounts') }}">User</a></li>
+      </ul>
+    </nav>
+<div class="search-cart">
+    <a style="text-decoration: none;" href="{{ url_for('invoices') }}"><span>🛒</span></a>
+      
+      <a class="btn-sing-in" style="text-decoration: none;" type="button" href="{{ url_for('login') }}">Sign In</a>
+</div>
+
+  </header>
+ <h2>Update Product</h2>
+<section class="edit">
+   
+        <form method="POST" enctype="multipart/form-data">
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ product.name }}" required>
+
+            <label>Price:</label>
+            <input type="number" step="0.01" name="price" value="{{ product.price }}" required>
+
+            <label>Quantity:</label>
+            <input type="number" name="quantity" value="{{ product.quantity }}" required>
+
+            <label>Category:</label>
+            <input type="text" name="category" value="{{ product.category }}" required>
+
+            <label>Warranty:</label>
+            <input type="text" name="Warranty" value="{{ product.Warranty }}">
+
+            <label>Current Image:</label><br>
+            {% if product.image %}
+                <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                     alt="Product Image" style="max-width: 200px;"><br>
+            {% else %}
+                <p>No image available</p>
+            {% endif %}
+
+            <label>Change Image:</label>
+            <input type="file" name="image" accept="image/*">
+
+            <br><br>
+        <input type="submit" value="Update Product">
+        <a class="back" href="{{ url_for('product_list') }}">← Back</a
+        </form>
+  
+</section>
+
+</body>
+</html>
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Product</title>
+ 
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+a {
+    margin-left: 10px;
+    text-decoration: none;
+    color: #555;
+}
+
+</style>
+<body>
+    <div class="container">
+        <h2>🛠️ Update Product</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ product.name }}" required>
+
+            <label>Price:</label>
+            <input type="number" step="0.01" name="price" value="{{ product.price }}" required>
+
+            <label>Quantity:</label>
+            <input type="number" name="quantity" value="{{ product.quantity }}" required>
+
+            <label>Category:</label>
+            <input type="text" name="category" value="{{ product.category }}" required>
+
+            <label>Warranty:</label>
+            <input type="text" name="Warranty" value="{{ product.Warranty }}">
+
+            <label>Current Image:</label><br>
+            {% if product.image %}
+                <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                     alt="Product Image" style="max-width: 200px;"><br>
+            {% else %}
+                <p>No image available</p>
+            {% endif %}
+
+            <label>Change Image:</label>
+            <input type="file" name="image" accept="image/*">
+
+            <br><br>
+            <button type="submit">Update Product</button>
+            <a href="{{ url_for('product_list') }}">Cancel</a>
+        </form>
+    </div>
+</body>
+</html> -->

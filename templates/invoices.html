@@ -1,0 +1,94 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Invoices</title>
+    <link rel="stylesheet" href="/static/style_admin/invoices.css">
+    <link rel="stylesheet" href="/static/footer.css">
+    <link rel="stylesheet" href="/static/header.css">
+</head>
+<body>
+
+<!-- <header>
+    <div class="logo">🖥️ Computer Shop</div>
+</header> -->
+
+<div class="container">
+    <h2>🧾 Your Invoices</h2>
+
+    {% if invoices %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>#ID</th>
+                <th>Username</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Warranty</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for invoice in invoices %}
+            <tr>
+                <td>{{ invoice[0] }}</td>
+                <td>{{ invoice[1] }}</td>
+                <td>{{ invoice[2] }}</td>
+                <td>{{ invoice[3] }}</td>
+                <td>${{ "%.2f"|format(invoice[4]) }}</td>
+                <td>${{ "%.2f"|format(invoice[5]) }}</td>
+                <td>{{ invoice[6] }}</td>
+                <td>{{ invoice[7] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No invoices found.</p>
+    {% endif %}
+
+    <a class="btn" href="{{ url_for('product_list') }}">← Back to Products</a>
+</div>
+
+</body>
+</html>
+<script>
+    document.addEventListener('mousemove', function(e) {
+    const trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    trail.style.cssText = `
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        left: ${e.clientX - 3}px;
+        top: ${e.clientY - 3}px;
+        opacity: 0.7;
+        animation: fadeOut 1s ease-out forwards;
+    `;
+    
+    document.body.appendChild(trail);
+    
+    setTimeout(() => {
+        trail.remove();
+    }, 1000);
+});
+
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>

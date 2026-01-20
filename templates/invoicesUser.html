@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Your Latest Invoice</title>
+    <link rel="stylesheet" href="/static/invoicesUser.css" />
+    <link rel="stylesheet" href="/static/header.css" />
+    <link rel="stylesheet" href="/static/footer.css" />
+</head>
+<body>
+
+<header>
+    
+    <div class="logo">Computer Shop</div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index')}}">Home</a></li>
+        <li><a href="{{ url_for('buy_product') }}">buyProduct</a></li>
+        <li><a href="{{ url_for('about')}}">About</a></li>
+        
+      </ul>
+    </nav>
+    <div class="user-info">
+        {% if invoice %}
+            <span>👤 {{ invoice[1] }}</span>
+        {% else %}
+             <a class="btn-sing-in" style="text-decoration: none;" type="button" href="{{ url_for('login') }}">Sign In</a>
+        {% endif %}
+    </div>
+</header>
+
+<main>
+    <h1>Your Latest Invoice</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="flash {{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if invoice %}
+<div class="container">
+    <table class="invoice-table">
+        <tr><th>Invoice ID</th><td>{{ invoice[0] }}</td></tr>
+        <tr><th>User</th><td>{{ invoice[1] }}</td></tr>
+        <tr><th>Product</th><td>{{ invoice[2] }}</td></tr>
+        <tr><th>Quantity</th><td>{{ invoice[3] }}</td></tr>
+        <tr><th>Unit Price</th><td>${{ "%.2f"|format(invoice[4]) }}</td></tr>
+        <tr><th>Total Amount</th><td>${{ "%.2f"|format(invoice[5]) }}</td></tr>
+        <tr>
+            <th>Purchase Date</th>
+            <td>
+                {% if invoice[6] %}
+                    {{ invoice[6].strftime('%Y-%m-%d %H:%M:%S') }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+        </tr>
+        <tr><th>Warranty</th><td>{{ invoice[7] }}</td></tr>
+    </table>
+</div>
+<div class="actions">
+    <button onclick="window.print()">🖨️ Print Invoice</button>
+    <button onclick="downloadInvoice()">⬇️ Download</button>
+    <button onclick="openCamera()">📷 Camera</button>
+</div>
+
+    {% else %}
+    <p>No invoice data available. Please make a purchase first.</p>
+    {% endif %}
+</main>
+<br><br>
+  <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section company-info">
+                    <div class="logo">Coputer Shop</div>
+                    <p>Innovative solutions for modern businesses. Building the future, one product at a time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                    
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section newsletter-section">
+                    <h4>Newsletter</h4>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input 
+                            type="email" 
+                            class="newsletter-input" 
+                            placeholder="Your email"
+                            required
+                            id="emailInput"
+                        >
+                        <button type="submit" class="newsletter-btn" id="subscribeBtn">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="success-message" id="successMessage">
+                        Subscribed!
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 ProductName. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+</footer>
+
+</body>
+</html>
+
+
+<script>
+    function downloadInvoice() {
+    const element = document.body; 
+    html2canvas(element).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'invoice.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+
+function openCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(function(stream) {
+            const video = document.createElement('video');
+            video.srcObject = stream;
+            video.play();
+            document.body.appendChild(video);
+        })
+        .catch(function(err) {
+            alert('Camera access denied or not available.');
+        });
+}
+</script>
+
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+    document.addEventListener('mousemove', function(e) {
+    const trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    trail.style.cssText = `
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        left: ${e.clientX - 3}px;
+        top: ${e.clientY - 3}px;
+        opacity: 0.7;
+        animation: fadeOut 1s ease-out forwards;
+    `;
+    
+    document.body.appendChild(trail);
+    
+    setTimeout(() => {
+        trail.remove();
+    }, 1000);
+});
+
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>

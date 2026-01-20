@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+    <link rel="stylesheet" href="/static/style_admin/addEmployees.css">
+    <link rel="stylesheet" href="/static/footer.css">
+    <link rel="stylesheet" href="/static/header.css">
+
+</head>
+<body>
+  <header>
+    <div class="logo">Computer Shop</div>
+    <nav>
+    <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('product_list') }}">Products</a></li>
+        <li><a href="{{ url_for('add_product') }}">Add Product</a></li>
+        <li><a href="{{ url_for('employee_list') }}">Employees</a></li>
+        <li><a href="{{ url_for('user_accounts') }}">User</a></li>
+      </ul>
+    </nav>
+<div class="search-cart">
+        <a style="text-decoration: none;" href="{{ url_for('invoices') }}"><span>🛒</span></a>
+      <!-- <button onclick="window.location.href='{{ url_for('login') }}'">Sign In</button> -->
+      <a class="btn-sing-in" style="text-decoration: none;" type="button" href="{{ url_for('login') }}">Sign In</a>
+</div>
+
+  </header>
+<h2>➕ Add New Employee</h2>
+
+<form method="POST">
+    <label>Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Position:</label>
+    <input type="text" name="position" required>
+
+    <label>Salary:</label>
+    <input type="number" name="salary" min="0" required>
+
+    <label>Department:</label>
+    <input type="text" name="department" required>
+
+    <button type="submit">Save Employee</button>
+</form>
+
+<a class="back" href="{{ url_for('employee_list') }}">← Back to Employee List</a>
+
+<footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section company-info">
+                    <div class="logo">Coputer Shop</div>
+                    <p>Innovative solutions for modern businesses. Building the future, one product at a time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                    
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section newsletter-section">
+                    <h4>Newsletter</h4>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input 
+                            type="email" 
+                            class="newsletter-input" 
+                            placeholder="Your email"
+                            required
+                            id="emailInput"
+                        >
+                        <button type="submit" class="newsletter-btn" id="subscribeBtn">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="success-message" id="successMessage">
+                        Subscribed!
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 ProductName. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+</footer>
+</body>
+</html>
+<script>
+    document.addEventListener('mousemove', function(e) {
+    const trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    trail.style.cssText = `
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        left: ${e.clientX - 3}px;
+        top: ${e.clientY - 3}px;
+        opacity: 0.7;
+        animation: fadeOut 1s ease-out forwards;
+    `;
+    
+    document.body.appendChild(trail);
+    
+    setTimeout(() => {
+        trail.remove();
+    }, 1000);
+});
+
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>

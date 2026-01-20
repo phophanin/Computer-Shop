@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+   
+    <link rel="stylesheet" href="/static/product_user.css">
+    <link rel="stylesheet" href="/static/header.css">
+    <link rel="stylesheet" href="/static/footer.css">
+</head>
+<style>
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+  animation: fadeInUp 0.8s ease;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+    background: #55575b;
+  border-radius: 50px;
+  padding: 8px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.search-form:hover {
+  transform: scale(1.03);
+}
+
+.search-input {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 50px;
+  outline: none;
+  width: 300px;
+  font-size: 16px;
+
+  transition: box-shadow 0.3s ease;
+}
+
+.search-input:focus {
+  box-shadow: 0 0 0 3px #6366f1;
+}
+
+.search-btn {
+  padding: 10px 18px;
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.search-btn:hover {
+  background-color: #4f46e5;
+  transform: scale(1.05);
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
+
+
+<header>
+    <div class="logo">Computer Shop</div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index')}}">Home</a></li>
+        <li><a href="{{ url_for('buy_product') }}">buyProduct</a></li>
+        <li><a href="{{ url_for('about')}}">About</a></li>
+        
+      </ul>
+    </nav>
+ <div class="search-cart">
+
+    <a style="text-decoration: none;" href="{{ url_for('invoicesUser') }}"><span>🛒</span></a>
+      <a class="btn-sing-in" style="text-decoration: none;" type="button" href="{{ url_for('login') }}">Sign In</a>
+  </div>
+
+</header>
+<body>
+    
+  <section class="hero">
+        
+            <div class="hero-content">
+                <h1>Asus gamming</h1>
+                <p>Supercharged for pros. $999.00</p>
+                <a class="btn-buy" style="text-decoration: none;" type="button" href="{{ url_for('buy_product') }}">Buy Now</a> 
+            </div>
+            <div class="img">
+            <img src="https://i.pinimg.com/736x/a4/45/3c/a4453ca4d1fe66871e876605b6a636f1.jpg" alt="Galaxy Phone" />
+            </div>
+
+  </section>
+<div class="pro">
+    <h1>🛒 Product Store</h1>
+
+    
+
+<div class="search-wrapper">
+  <form method="get" action="{{ url_for('product_user') }}" class="search-form">
+    <input 
+      type="text" 
+      name="search" 
+      placeholder="🔍 Search products..." 
+      value="{{ request.args.get('search', '') }}"
+      class="search-input"
+    >
+    <button type="submit" class="search-btn">Search</button>
+  </form>
+</div>
+
+<!-- Category Filter -->
+<div class="category-filter">
+    <a href="{{ url_for('product_user', category='all') }}" class="btn {{ 'active' if current_category == 'all' else '' }}">All</a>
+    <a href="{{ url_for('product_user', category='Laptop') }}" class="btn {{ 'active' if current_category == 'Laptop' else '' }}">Laptop</a>
+    <a href="{{ url_for('product_user', category='Monitor') }}" class="btn {{ 'active' if current_category == 'Monitor' else '' }}">Monitor</a>
+    <a href="{{ url_for('product_user', category='Keyboard') }}" class="btn {{ 'active' if current_category == 'Keyboard' else '' }}">Keyboard</a>
+</div>
+
+    
+    <div class="product-grid">
+        {% for p in products %}
+        <div class="product-card">
+            <div class="product-image">
+                {% if p['image'] %}
+                    <img src="{{ url_for('static', filename='uploads/' + p['image']) }}" alt="{{ p['name'] }}">
+                {% else %}
+                    <div class="no-image">No Image</div>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <h3>{{ p['name'] }}</h3>
+                <p>Price: ${{ "%.2f"|format(p['price']) }}</p>
+                <p>Quantity: {{ p['quantity'] }}</p>
+                <p>Category: {{ p['category'] }}</p>
+                <p>Warranty: {{ p['warranty'] }}</p>
+                 <a href="{{ url_for('buy_product') }}">buy </a>
+            </div>
+        </div>
+        {% endfor %}
+            
+    </div>
+</div>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section company-info">
+                    <div class="logo">Coputer Shop</div>
+                    <p>Innovative solutions for modern businesses. Building the future, one product at a time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                    
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section newsletter-section">
+                    <h4>Newsletter</h4>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input 
+                            type="email" 
+                            class="newsletter-input" 
+                            placeholder="Your email"
+                            required
+                            id="emailInput"
+                        >
+                        <button type="submit" class="newsletter-btn" id="subscribeBtn">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="success-message" id="successMessage">
+                        Subscribed!
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 ProductName. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+</footer>
+
+</body>
+</html>
+<script>
+    document.addEventListener('mousemove', function(e) {
+    const trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    trail.style.cssText = `
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        left: ${e.clientX - 3}px;
+        top: ${e.clientY - 3}px;
+        opacity: 0.7;
+        animation: fadeOut 1s ease-out forwards;
+    `;
+    
+    document.body.appendChild(trail);
+    
+    setTimeout(() => {
+        trail.remove();
+    }, 1000);
+});
+
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>

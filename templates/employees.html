@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Employees</title>
+    <link rel="stylesheet" href="/static/style_admin/employees.css">
+    <link rel="stylesheet" href="/static/header.css">
+    <link rel="stylesheet" href="/static/footer.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Computer Shop</div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('product_list') }}">Products</a></li>
+        <li><a href="{{ url_for('add_product') }}">Add Product</a></li>
+        <li><a href="{{ url_for('employee_list') }}">Employees</a></li>
+       
+        <li><a href="{{ url_for('user_accounts') }}">User</a></li>
+      </ul>
+    </nav>
+<div class="search-cart">
+         <a style="text-decoration: none;" href="{{ url_for('invoices') }}"><span>🛒</span></a>
+      <!-- <button onclick="window.location.href='{{ url_for('login') }}'">Sign In</button> -->
+      <a class="btn-sing-in" style="text-decoration: none;" type="button" href="{{ url_for('login') }}">Sign In</a>
+</div>
+
+  </header>
+    <div class="container">
+        <h2>👨‍💼 Manage Employees</h2>
+
+        <form method="GET" action="{{ url_for('employee_list') }}">
+            <input type="text" name="search" placeholder="Search by name..." value="{{ request.args.get('search', '') }}">
+            <select name="sort">
+                <option value="id" {% if request.args.get('sort') == 'id' %}selected{% endif %}>ID</option>
+                <option value="name" {% if request.args.get('sort') == 'name' %}selected{% endif %}>Name</option>
+                <option value="position" {% if request.args.get('sort') == 'position' %}selected{% endif %}>Position</option>
+                <option value="department" {% if request.args.get('sort') == 'department' %}selected{% endif %}>Department</option>
+            </select>
+            <button type="submit">Search & Sort</button>
+            <a href="{{ url_for('add_employee') }}" class="btn">+ Add New</a>
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Department</th>
+                <th>Actions</th>
+            </tr>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp[0] }}</td>
+                <td>{{ emp[1] }}</td>
+                <td>{{ emp[2] }}</td>
+                <td>{{ emp[3] }}</td>
+                <td>
+                    <a href="{{ url_for('update_employee', id=emp[0]) }}" class="btn">Edit</a>
+                    <a href="{{ url_for('delete_employee', id=emp[0]) }}" class="btn delete" onclick="return confirm('Are you sure?');">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+<footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section company-info">
+                    <div class="logo">Coputer Shop</div>
+                    <p>Innovative solutions for modern businesses. Building the future, one product at a time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">t</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                    
+                        <li><a href="#">Docs</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section newsletter-section">
+                    <h4>Newsletter</h4>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input 
+                            type="email" 
+                            class="newsletter-input" 
+                            placeholder="Your email"
+                            required
+                            id="emailInput"
+                        >
+                        <button type="submit" class="newsletter-btn" id="subscribeBtn">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="success-message" id="successMessage">
+                        Subscribed!
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 ProductName. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+</footer>
+</body>
+</html>
+<script>
+    document.addEventListener('mousemove', function(e) {
+    const trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    trail.style.cssText = `
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: linear-gradient(45deg, #8b5cf6, #06b6d4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        left: ${e.clientX - 3}px;
+        top: ${e.clientY - 3}px;
+        opacity: 0.7;
+        animation: fadeOut 1s ease-out forwards;
+    `;
+    
+    document.body.appendChild(trail);
+    
+    setTimeout(() => {
+        trail.remove();
+    }, 1000);
+});
+
+
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes fadeOut {
+        to {
+            opacity: 0;
+            transform: scale(0);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>

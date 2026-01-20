@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Accounts</title>
+    <link rel="stylesheet" href="/static/style_admin/user.css">
+</head>
+<body>
+    <h1>User Accounts</h1>
+    <div class="container">
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Password (Hashed)</th>
+                <th>Role</th>
+            </tr>
+            {% for user in users %}
+            <tr>
+                <td>{{ user[0] }}</td>
+                <td>{{ user[1] }}</td>
+                <td>{{ user[2] }}</td>
+                <td>{{ user[3] or 'user' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <a class="back" href="{{ url_for('admin') }}"> Back to Admin Dashboard</a>
+</body>
+</html>
